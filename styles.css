@@ -1,39 +1,37 @@
-/* Halcyonic Systems — Frost Scientific Instrument Stylesheet
-   Tokens aligned with Arcadia / Nord Snow Storm + Polar Night + Frost.
-   Rules: light mode only, zero shadows, R8 corners (8px panels, 4px controls, 0px markers/cells). */
+/* Halcyonic Systems — Neutral Professional Documentation Stylesheet
+   Clean editorial / institutional light theme: pure white paper, neutral gray surfaces,
+   charcoal ink, deep institutional navy for interactive elements, hairline rules, no shadows. */
 
 :root {
   color-scheme: light;
 
-  /* Paper & Ink */
+  /* Neutral Paper & Ink */
   --paper: #ffffff;
-  --paper-2: #f3f6f9;
-  --paper-3: #e5edf4;
-  --rule: #d8dee9;
-  --rule-strong: #aebdcf;
-  --ink: #2e3440;
-  --ink-2: #3b4252;
-  --mute: #5b6577;
+  --paper-2: #f7f8fa;
+  --paper-3: #eef0f3;
+  --rule: #e2e5ea;
+  --rule-strong: #c7cdd6;
+  --ink: #111827;
+  --ink-2: #374151;
+  --mute: #6b7280;
 
-  /* Frost Accent */
-  --frost-2: #88c0d0;
-  --frost-3: #81a1c1;
-  --frost-4: #5e81ac;
-  --accent: #3d6593;
-  --accent-2: #2f5179;
+  /* Classic Institutional Accent */
+  --accent: #1d4ed8;
+  --accent-2: #1e40af;
   --on-accent: #ffffff;
+  --slate: #475569;
 
-  /* Semantic Signals (Nord Aurora / darkened for AA contrast on white) */
-  --teal: #3f7f7b;
-  --teal-tint: #e8f3f2;
-  --ok: #4a7340;
-  --ok-tint: #e2ecdc;
-  --amber: #9a5a2c;
-  --amber-tint: #f6ede6;
-  --crimson: #a8463f;
-  --crimson-tint: #f8e8e7;
+  /* Semantic Signals (Muted Institutional) */
+  --teal: #0f766e;
+  --teal-tint: #f0fdfa;
+  --ok: #166534;
+  --ok-tint: #f0fdf4;
+  --amber: #92400e;
+  --amber-tint: #fffbeb;
+  --crimson: #991b1b;
+  --crimson-tint: #fef2f2;
 
-  /* Geometry (R8) */
+  /* Geometry */
   --r-none: 0px;
   --r-box: 8px;
   --r-in: 4px;
@@ -478,10 +476,10 @@ body {
   display: block;
 }
 
-.svg-zone-cb { fill: #f3f6fb; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 4 3; }
-.svg-zone-real { fill: #f7f9fb; stroke: var(--rule-strong); stroke-width: 1; }
-.svg-zone-fin { fill: var(--teal-tint); stroke: var(--teal); stroke-width: 1; }
-.svg-zone-stack { fill: #f8fafc; stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+.svg-zone-cb { fill: #f8fafc; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 4 3; }
+.svg-zone-real { fill: #fafafa; stroke: var(--rule-strong); stroke-width: 1; }
+.svg-zone-fin { fill: #f8fafc; stroke: var(--teal); stroke-width: 1; }
+.svg-zone-stack { fill: #fafafa; stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 3 3; }
 
 .svg-zone-label {
   font-family: var(--font-mono);
@@ -622,7 +620,7 @@ body {
 .layer-block.layer-0 { border-left-color: var(--ink-2); }
 .layer-block.layer-1 { border-left-color: var(--teal); }
 .layer-block.layer-2 { border-left-color: var(--accent); }
-.layer-block.layer-3 { border-left-color: var(--frost-4); }
+.layer-block.layer-3 { border-left-color: var(--slate); }
 
 .layer-header {
   display: flex;

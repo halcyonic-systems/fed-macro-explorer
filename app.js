@@ -393,7 +393,7 @@ function buildLineChartSvg(seriesMap, colors, labels, xLabel, yUnit) {
       (k, idx) => `
         <g transform="translate(${pad.left + idx * 124}, 12)">
           <rect x="0" y="-7" width="10" height="3" fill="${colors[k]}" />
-          <text x="14" y="-2" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2e3440">${labels[k]}</text>
+          <text x="14" y="-2" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111827">${labels[k]}</text>
         </g>
       `
     )
@@ -402,7 +402,7 @@ function buildLineChartSvg(seriesMap, colors, labels, xLabel, yUnit) {
   const yTicks = [yMax, 0, yMin]
     .map(
       (v) => `
-        <text x="${pad.left - 6}" y="${(yPos(v) + 3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5b6577">
+        <text x="${pad.left - 6}" y="${(yPos(v) + 3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b7280">
           ${v.toFixed(1)}${yUnit}
         </text>
       `
@@ -413,7 +413,7 @@ function buildLineChartSvg(seriesMap, colors, labels, xLabel, yUnit) {
     .filter((i) => i < n)
     .map(
       (i) => `
-        <text x="${xPos(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5b6577">
+        <text x="${xPos(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b7280">
           ${xLabel}${i}
         </text>
       `
@@ -422,9 +422,9 @@ function buildLineChartSvg(seriesMap, colors, labels, xLabel, yUnit) {
 
   return `
     <svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Impulse response chart">
-      <line x1="${pad.left}" y1="${zeroY.toFixed(1)}" x2="${W - pad.right}" y2="${zeroY.toFixed(1)}" stroke="#aebdcf" stroke-width="1" stroke-dasharray="3 3" />
-      <line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${H - pad.bottom}" stroke="#d8dee9" stroke-width="1" />
-      <line x1="${pad.left}" y1="${H - pad.bottom}" x2="${W - pad.right}" y2="${H - pad.bottom}" stroke="#d8dee9" stroke-width="1" />
+      <line x1="${pad.left}" y1="${zeroY.toFixed(1)}" x2="${W - pad.right}" y2="${zeroY.toFixed(1)}" stroke="#c7cdd6" stroke-width="1" stroke-dasharray="3 3" />
+      <line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${H - pad.bottom}" stroke="#e2e5ea" stroke-width="1" />
+      <line x1="${pad.left}" y1="${H - pad.bottom}" x2="${W - pad.right}" y2="${H - pad.bottom}" stroke="#e2e5ea" stroke-width="1" />
       ${yTicks}
       ${xTicks}
       ${paths}
@@ -497,7 +497,7 @@ function mountNkLab() {
           </div>
           ${buildLineChartSvg(
             res.series,
-            { y: "#2e3440", pi: "#a8463f", i: "#3d6593", r: "#3f7f7b" },
+            { y: "#111827", pi: "#b91c1c", i: "#1d4ed8", r: "#0f766e" },
             { y: "Output yₜ", pi: "Inflation πₜ", i: "Nominal iₜ", r: "Real rₜ" },
             "Q",
             "%"
@@ -603,7 +603,7 @@ function mountBggLab() {
           </div>
           ${buildLineChartSvg(
             { spread: spreads },
-            { spread: "#3f7f7b" },
+            { spread: "#0f766e" },
             { spread: "External Finance Premium (bps) across 0% to −35% asset shocks" },
             "S",
             ""
