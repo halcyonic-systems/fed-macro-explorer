@@ -656,6 +656,7 @@ function openGlossary(highlightKey = null) {
             <span class="gloss-cat">${escapeHtml(g.category)}</span>
           </div>
           <div class="gloss-sym">${renderTex(g.symbol, false)}</div>
+          ${g.symbolLegend ? `<div class="gloss-legend">${escapeHtml(g.symbolLegend)}</div>` : ""}
           <p class="gloss-plain">${escapeHtml(g.plain)}</p>
         </div>
       `

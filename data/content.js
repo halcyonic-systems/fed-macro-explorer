@@ -15,133 +15,155 @@ export const ZOOM_LEVELS = [
 export const GLOSSARY = {
   "real economy": {
     term: "Real Economy",
-    symbol: "Y_t, N_t, \\pi_t",
+    symbol: "Y_t,\\; L_t,\\; \\pi_t",
+    symbolLegend: "Y_t = real GDP (total goods & services output); L_t = labor / employment; π_t = inflation rate; subscript t = current time period (usually one quarter).",
     category: "Subsystem",
     plain: "The production, distribution, and consumption of physical goods and services—factories, labor hours, wages, housing construction, and consumer prices. In macro models it adjusts slowly (quarters to years) because wages and prices are costly to renegotiate."
   },
   "financial system": {
     term: "Financial System",
-    symbol: "Q_t, R^k_t, N_t",
+    symbol: "Q_t,\\; R^k_t,\\; N_t",
+    symbolLegend: "Q_t = market price of capital/assets; R_t^k = gross return on capital; N_t = borrower net worth (equity); subscript t = current time period.",
     category: "Subsystem",
     plain: "The network of banks, markets, and balance sheets that routes savings to borrowers, prices risk, and transforms short-term deposits into long-term loans. It reprices continuously (seconds to weeks) and can amplify shocks through leverage and credit spreads."
   },
   "output gap": {
     term: "Output Gap",
     symbol: "y_t = \\ln(Y_t / Y_t^*)",
+    symbolLegend: "y_t = output gap (percentage deviation); Y_t = actual real GDP; Y_t^* = potential (full-capacity) GDP; ln = natural logarithm.",
     category: "Real Variable",
     plain: "The percentage difference between actual GDP and potential GDP (the economy's sustainable capacity without accelerating inflation). Positive means overheating; negative means economic slack."
   },
   "potential output": {
     term: "Potential Output",
     symbol: "Y_t^*",
+    symbolLegend: "Y_t^* = sustainable real GDP at full employment; superscript * denotes a structural equilibrium or target benchmark.",
     category: "Unobservable State",
     plain: "The maximum level of goods and services an economy can sustainably produce when labor and capital are fully utilized without generating upward inflation pressure. It is unobserved and must be estimated."
   },
   "neutral real rate": {
     term: "Neutral Real Rate (r*)",
     symbol: "r_t^*",
+    symbolLegend: "r_t^* = natural/neutral inflation-adjusted interest rate at time t; superscript * denotes the equilibrium benchmark.",
     category: "Unobservable State",
     plain: "The inflation-adjusted short-term interest rate that neither stimulates nor restricts economic activity when the economy is at full employment. Policy is tight when r_t > r_t^* and accommodative when r_t < r_t^*."
   },
   "sticky prices": {
     term: "Sticky Prices (Nominal Rigidity)",
     symbol: "\\kappa",
+    symbolLegend: "κ (kappa) = slope of the New Keynesian Phillips Curve; smaller κ means stickier (slower-adjusting) prices.",
     category: "Friction",
     plain: "The empirical fact that firms do not reset prices instantaneously every time demand shifts (due to menu costs, contracts, and customer relationships). Sticky prices are why nominal interest rate changes affect real output."
   },
   "real interest rate": {
     term: "Real Interest Rate",
     symbol: "r_t \\approx i_t - \\mathbb{E}_t[\\pi_{t+1}]",
+    symbolLegend: "r_t = ex-ante real interest rate; i_t = nominal policy rate; E_t[π_{t+1}] = expected inflation next period given information at time t.",
     category: "Transmission",
     plain: "The borrowing cost measured in purchasing power rather than dollars—the nominal policy rate minus expected future inflation. Households and firms make spending and investment decisions based on real rates."
   },
   "credit spread": {
     term: "Credit Spread (External Finance Premium)",
     symbol: "\\mathbb{E}_t[R^k_{t+1}] - R_t",
+    symbolLegend: "E_t[R_{t+1}^k] = expected gross return on risky capital; R_t = risk-free gross real interest rate.",
     category: "Financial Variable",
     plain: "The extra interest rate a private borrower must pay above the risk-free government rate. It widens when borrower net worth falls or lenders become risk-averse, tightening real activity even if the Fed holds its policy rate fixed."
   },
   "leverage": {
     term: "Leverage",
-    symbol: "\\phi_t = Q_t S_t / N_t",
+    symbol: "\\phi_t = Q_t S_t^b / N_t^b",
+    symbolLegend: "φ_t (phi) = leverage multiple; Q_t = asset price; S_t^b = quantity of financial claims held by banks; N_t^b = bank equity (net worth).",
     category: "Financial Variable",
     plain: "The ratio of total assets to equity (net worth). High leverage multiplies returns in booms, but forces rapid asset fire sales when losses erode equity—driving the financial accelerator."
   },
   "taylor principle": {
     term: "Taylor Principle",
     symbol: "\\partial i_t / \\partial \\pi_t > 1",
+    symbolLegend: "∂i_t / ∂π_t = partial derivative of the nominal policy rate i_t with respect to inflation π_t (must exceed 1 for stability).",
     category: "Stability Condition",
     plain: "The requirement that a central bank raise the nominal interest rate by more than one percentage point for every one-point rise in inflation, so that the real interest rate actually rises and cools demand."
   },
   "determinacy": {
     term: "Determinacy (Unique Stable Equilibrium)",
     symbol: "\\kappa(\\phi_\\pi - 1) + (1-\\beta)\\phi_y > 0",
+    symbolLegend: "κ = Phillips curve slope; φ_π = policy weight on inflation (NK form); φ_y = policy weight on output gap; β = discount factor (≈ 0.99).",
     category: "Stability Condition",
     plain: "A mathematical property of a forward-looking system where expectations anchor onto a single stable path. If violated (indeterminacy), self-fulfilling inflation spirals ('sunspot' equilibria) become possible."
   },
   "lucas critique": {
     term: "Lucas Critique",
     symbol: "\\mathbb{E}_t[\\cdot]",
+    symbolLegend: "E_t[·] = rational expectation operator conditional on all information available at time t (including the central bank's policy rule).",
     category: "Systems Principle",
     plain: "The insight that historical statistical correlations break down when policy rules change, because forward-looking households and firms change their behavior in response to the new rule. Unlike an engineering plant, the economic plant adapts to its controller."
   },
   "dsge": {
     term: "DSGE Model",
     symbol: "\\text{Dynamic Stochastic General Equilibrium}",
+    symbolLegend: "Dynamic (evolves over time t), Stochastic (hit by random shocks ε_t), General Equilibrium (all markets clear jointly).",
     category: "Model Class",
     plain: "A macroeconomic model derived from explicit microeconomic optimization (households maximizing utility, firms maximizing profit) under uncertainty and frictions. Built to survive the Lucas critique in counterfactual policy analysis."
   },
   "semi-structural model": {
     term: "Semi-Structural Model",
     symbol: "\\text{FRB/US}",
+    symbolLegend: "FRB/US = Federal Reserve Board / United States large-scale econometric model (~300 equations).",
     category: "Model Class",
     plain: "A large-scale econometric model that embeds economic theory in key behavioral equations while allowing flexible lag structures to match historical data closely. FRB/US is the Federal Reserve Board's flagship example."
   },
   "stochastic discount factor": {
     term: "Stochastic Discount Factor (SDF)",
     symbol: "\\Lambda_{t,t+1}",
+    symbolLegend: "Λ_{t,t+1} (capital Lambda) = state-contingent factor discounting cash flows from period t+1 back to period t.",
     category: "Asset Pricing",
     plain: "A state-contingent pricing kernel that values a future dollar according to when it arrives. A dollar paid during a recession (when consumption is scarce) is valued more highly than a dollar paid during a boom."
   },
   "hank": {
     term: "HANK (Heterogeneous Agent New Keynesian)",
     symbol: "\\text{Incomplete Markets}",
+    symbolLegend: "Models a distribution of households with differing liquid wealth, illiquid assets, and uninsurable income risk.",
     category: "Model Class",
     plain: "Next-generation New Keynesian models that replace a single 'average' household with a realistic distribution of wealthy and liquidity-constrained ('hand-to-mouth') households. Shows that monetary policy works largely through indirect labor-income effects."
   },
   "fci-g": {
     term: "FCI-G (Financial Conditions Impulse on Growth)",
     symbol: "\\text{FCI-G}_t",
+    symbolLegend: "FCI-G_t = weighted impulse at time t measured in percentage points of year-ahead real GDP growth (+1 = 1 pp drag).",
     category: "Policy Index",
     plain: "A Federal Reserve Board index (Ajello et al., 2023) aggregating seven financial market indicators using FRB/US multipliers. A reading of +1 indicates a 1-percentage-point drag on year-ahead real GDP growth."
   },
   "tealbook": {
     term: "FOMC Tealbook",
     symbol: "\\text{Parts A \\& B}",
+    symbolLegend: "Part A = Economic and Financial Conditions (forecast); Part B = Monetary Policy: Strategies and Alternatives.",
     category: "Institution",
     plain: "The confidential briefing prepared by Federal Reserve Board staff before every FOMC meeting (merging the former Greenbook forecast and Bluebook policy analysis). Synthesizes judgmental staff forecasts with FRB/US, EDO, and SIGMA simulations."
   },
   "dual mandate": {
     term: "Dual Mandate",
     symbol: "\\text{Max Employment + Stable Prices}",
+    symbolLegend: "Statutory goals under Section 2A of the Federal Reserve Act (stable prices operationalized as π* = 2% annual PCE inflation).",
     category: "Institution",
     plain: "The statutory objective assigned to the Federal Reserve by Congress (Federal Reserve Act, Section 2A): promote maximum employment, stable prices (operationalized as 2% PCE inflation), and moderate long-term interest rates."
   },
   "kalman filter": {
     term: "Kalman Filter (State-Space Model)",
     symbol: "\\hat{x}_{t|t}",
+    symbolLegend: "x̂_{t|t} = optimal estimate of an unobserved state vector x at time t using all data observed up through time t.",
     category: "Estimation",
     plain: "A recursive statistical algorithm that infers hidden state variables (like potential GDP or the neutral real rate r*) from noisy observable data (GDP, inflation, interest rates)."
   },
   "cost-push shock": {
     term: "Cost-Push (Supply) Shock",
     symbol: "\\epsilon_t^s",
+    symbolLegend: "ε_t^s (epsilon) = exogenous supply/cost disturbance at time t entering the Phillips Curve (superscript s = supply).",
     category: "Shock",
     plain: "An exogenous jump in production costs—such as an oil spike, supply-chain disruption, or markup surge—that pushes inflation up and output down simultaneously, creating a painful policy tradeoff."
   },
   "demand shock": {
     term: "Demand Shock",
     symbol: "\\epsilon_t^d",
+    symbolLegend: "ε_t^d (epsilon) = exogenous aggregate spending disturbance at time t entering the IS Curve (superscript d = demand).",
     category: "Shock",
     plain: "A sudden shift in aggregate spending—such as a fiscal surge, consumer confidence boom, or collapse in investment—that moves output and inflation in the same direction, allowing monetary policy to stabilize both at once."
   }
@@ -201,11 +223,17 @@ export const SECTIONS = [
           }
         ],
         params: [
+          { symbol: "t,\\; t+1,\\; t-1", meaning: "Discrete time index (usually quarters): current, next, and previous period", sign: "t = 0, 1, 2, …" },
+          { symbol: "\\mathbb{E}_t[\\cdot]", meaning: "Rational expectation conditional on all information available at time t", sign: "Operator" },
           { symbol: "\\mathbf{x}^{\\text{real}}_t", meaning: "Real state vector: output gap y_t, inflation π_t, unemployment gap", sign: "Slow-moving" },
-          { symbol: "\\mathbf{x}^{\\text{fin}}_t", meaning: "Financial state vector: asset prices Q_t, net worth N_t, credit spreads s_t", sign: "Fast-moving" },
-          { symbol: "\\beta \\in (0,1)", meaning: "Social/intertemporal discount factor (quarterly ≈ 0.99)", sign: "0 < β < 1" },
+          { symbol: "\\mathbf{x}^{\\text{fin}}_t", meaning: "Financial state vector: asset prices Q_t, borrower net worth N_t, credit spreads", sign: "Fast-moving" },
+          { symbol: "\\mathbf{A}, \\mathbf{B}, \\mathbf{C}, \\mathbf{D}", meaning: "Structural coefficient matrices mapping future expectations, lags, policy, and shocks to current states", sign: "Model matrices" },
+          { symbol: "i_t", meaning: "Nominal central bank policy interest rate (federal funds rate)", sign: "Control input" },
+          { symbol: "\\boldsymbol{\\varepsilon}_t", meaning: "Vector of exogenous random shocks hitting the economy at time t", sign: "Mean-zero noise" },
+          { symbol: "\\mathcal{L}_0", meaning: "Expected present-discounted policy loss evaluated from period 0", sign: "≥ 0 (minimized)" },
+          { symbol: "\\beta \\in (0,1)", meaning: "Intertemporal discount factor (weights future quarters; ≈ 0.99 quarterly)", sign: "0 < β < 1" },
           { symbol: "\\pi^*", meaning: "Central bank inflation target (2% annual PCE for the Fed)", sign: "2.0% / yr" },
-          { symbol: "\\lambda_y \\ge 0", meaning: "Relative policy weight on output-gap stabilization vs. inflation", sign: "λ_y > 0" }
+          { symbol: "\\lambda_y, \\lambda_i \\ge 0", meaning: "Policy loss weights on output-gap variance and interest-rate changes (smoothing)", sign: "≥ 0" }
         ]
       },
       3: {
@@ -279,14 +307,16 @@ export const SECTIONS = [
           }
         ],
         params: [
-          { symbol: "y_t", meaning: "Output gap: log deviation of real GDP from potential output", sign: "y_t ∈ ℝ" },
-          { symbol: "\\pi_t", meaning: "Inflation rate (quarterly or annualized log price change)", sign: "π_t ∈ ℝ" },
-          { symbol: "i_t, r_t", meaning: "Nominal policy rate and ex-ante real interest rate", sign: "Rates" },
-          { symbol: "r_t^*", meaning: "Natural / neutral real rate of interest (unobservable)", sign: "Time-varying" },
-          { symbol: "\\sigma > 0", meaning: "Intertemporal elasticity of substitution (demand sensitivity to real rates)", sign: "σ > 0" },
-          { symbol: "\\kappa > 0", meaning: "Slope of the Phillips curve (price flexibility / pass-through of slack)", sign: "κ > 0" },
+          { symbol: "t,\\; t+1", meaning: "Discrete time period (quarter) and next period; E_t[·] is expectation at time t", sign: "Time index" },
+          { symbol: "y_t", meaning: "Output gap: log deviation of actual real GDP from potential output, ln(Y_t / Y_t*)", sign: "y_t ∈ ℝ" },
+          { symbol: "\\pi_t,\\; \\pi^*", meaning: "Actual inflation rate at time t and central bank inflation target (2%/yr)", sign: "Rates" },
+          { symbol: "i_t,\\; r_t", meaning: "Nominal policy interest rate and ex-ante real interest rate (inflation-adjusted)", sign: "Rates" },
+          { symbol: "r_t^*", meaning: "Natural / neutral real rate of interest (unobservable full-employment benchmark)", sign: "Time-varying" },
+          { symbol: "\\sigma > 0", meaning: "Intertemporal elasticity of substitution (how strongly spending responds to real rates)", sign: "σ > 0" },
+          { symbol: "\\kappa > 0", meaning: "Slope of the Phillips curve (price flexibility / pass-through of output gap to inflation)", sign: "κ > 0" },
           { symbol: "\\beta \\in (0,1)", meaning: "Household discount factor (≈ 0.99 quarterly)", sign: "0 < β < 1" },
-          { symbol: "\\phi_\\pi, \\phi_y", meaning: "Policy reaction weights on inflation gap and output gap", sign: "Policy choice" }
+          { symbol: "\\phi_\\pi, \\phi_y", meaning: "Policy reaction weights on the inflation gap and output gap (superscripts T93 vs NK denote parameterization)", sign: "Policy choice" },
+          { symbol: "\\epsilon_t^d,\\; \\epsilon_t^s", meaning: "Exogenous demand shock (spending shift) and cost-push supply shock (production cost shift)", sign: "Shocks" }
         ],
         lab: "nk-lab"
       },
@@ -294,7 +324,7 @@ export const SECTIONS = [
         summary: "The 4-equation core is the skeleton inside EDO, FRBNY DSGE, and SIGMA—expanded with habit formation, investment adjustment costs, wage rigidity, and financial frictions.",
         paragraphs: [
           "Clarida, Galí, & Gertler (1999) synthesized this canonical framework as the 'science of monetary policy.' Smets & Wouters (2007) scaled it into an estimated medium-scale Bayesian DSGE capable of competing with unrestricted VARs on U.S. forecasting—providing the blueprint for the New York Fed's FRBNY DSGE and the Board's EDO.",
-          "**Key limitations:** (1) At the **Effective Lower Bound (ELB)** ($i_t \\ge 0$), the Taylor Rule binds and the central bank loses standard rate-cut traction, forcing reliance on forward guidance and QE. (2) Because $r_t^*$ and $y_t^*$ are unobserved, real-time mismeasurement can cause systematic policy errors. (3) Standard 4-equation models assume a single representative household and frictionless financial markets."
+          "**Key limitations:** (1) At the **Effective Lower Bound (ELB)** (i_t ≥ 0), the Taylor Rule binds and the central bank loses standard rate-cut traction, forcing reliance on forward guidance and QE. (2) Because r*_t and y*_t are unobserved, real-time mismeasurement can cause systematic policy errors. (3) Standard 4-equation models assume a single representative household and frictionless financial markets."
         ],
         sources: ["clarida1999", "smets2007", "delnegro2013", "chung2010"]
       }
@@ -345,8 +375,8 @@ export const SECTIONS = [
           },
           {
             label: "2. Bank Leverage Constraint (Gertler & Karadi, 2011)",
-            latex: "Q_t S_t^b \\le \\phi_t\\, N_t^b, \\qquad \\phi_t = \\frac{\\eta_t}{\\lambda - \\nu_t}",
-            note: "Intermediary asset holdings Q_t S_t^b cannot exceed an endogenous multiple φ_t of bank net worth N_t^b, where λ ∈ (0,1) is the divertible asset fraction, ν_t is marginal value of assets, and η_t is marginal value of net worth."
+            latex: "Q_t S_t^b \\le \\phi_t\\, N_t^b, \\qquad \\phi_t = \\frac{\\eta_t}{\\lambda - \\nu_t^{\\text{GK}}}",
+            note: "Intermediary asset holdings Q_t S_t^b cannot exceed an endogenous multiple φ_t of bank net worth N_t^b, where λ ∈ (0,1) is the divertible asset fraction, ν_t^GK is the marginal value of bank assets (distinct from BGG elasticity ν above), and η_t is the marginal value of bank net worth."
           },
           {
             label: "3. Stochastic Discount Factor (Fundamental Asset Pricing)",
@@ -355,13 +385,16 @@ export const SECTIONS = [
           }
         ],
         params: [
-          { symbol: "R_{t+1}^k, R_t", meaning: "Gross return on capital and gross risk-free real interest rate", sign: "Gross rates" },
-          { symbol: "N_t, N_t^b", meaning: "Non-financial borrower net worth; financial intermediary (bank) equity", sign: "> 0" },
-          { symbol: "Q_t", meaning: "Market price of capital / financial assets", sign: "> 0" },
-          { symbol: "K_{t+1}, S_t^b", meaning: "Physical capital stock; bank holdings of financial claims", sign: "> 0" },
-          { symbol: "\\nu > 0", meaning: "Elasticity of external finance premium to leverage (typically ≈ 0.05 in US DSGE)", sign: "ν > 0" },
-          { symbol: "\\phi_t", meaning: "Endogenous maximum bank leverage ratio (assets / equity)", sign: "φ_t > 1" },
-          { symbol: "\\Lambda_{t,t+1}", meaning: "Stochastic discount factor (intertemporal marginal rate of substitution)", sign: "> 0" }
+          { symbol: "R_{t+1}^k,\\; R_t", meaning: "Gross return on risky capital (1 + net return) and gross risk-free real interest rate", sign: "Gross rates" },
+          { symbol: "r_{t+1}^k, r_t, q_t, k_{t+1}, n_t", meaning: "Lowercase log-deviations of return on capital, risk-free rate, asset price, capital stock, and net worth from steady state", sign: "Log-deviations" },
+          { symbol: "s(\\cdot),\\; s'(\\cdot)", meaning: "External finance premium function of borrower equity share N/(QK), with negative derivative s' < 0", sign: "s ≥ 1, s' < 0" },
+          { symbol: "N_t,\\; N_t^b", meaning: "Non-financial borrower net worth (equity); financial intermediary (bank) equity", sign: "> 0" },
+          { symbol: "Q_t", meaning: "Market price of physical capital / financial assets", sign: "> 0" },
+          { symbol: "K_{t+1},\\; S_t^b", meaning: "Physical capital stock purchased at t for use at t+1; quantity of financial claims held by banks", sign: "> 0" },
+          { symbol: "\\nu > 0", meaning: "BGG elasticity of the external finance premium with respect to borrower leverage (≈ 0.05 in US DSGE)", sign: "ν > 0" },
+          { symbol: "\\phi_t,\\; \\lambda,\\; \\eta_t,\\; \\nu_t^{\\text{GK}}", meaning: "GK endogenous bank leverage cap φ_t; fraction λ of assets a banker can divert; marginal value of bank net worth η_t and bank assets ν_t^GK", sign: "φ_t > 1, 0 < λ < 1" },
+          { symbol: "\\Lambda_{t,t+1},\\; D_{t+1}", meaning: "Stochastic discount factor discounting t+1 to t; risky asset dividend / cash flow paid at t+1", sign: "Λ > 0" },
+          { symbol: "\\beta,\\; u'(C_t)", meaning: "Household discount factor β ∈ (0,1) and marginal utility of consumption u'(C_t) at consumption level C_t", sign: "β ∈ (0,1), u' > 0" }
         ],
         lab: "bgg-lab"
       },
@@ -404,8 +437,15 @@ export const SECTIONS = [
           {
             label: "FCI-G Weighted Impulse Equation (Ajello et al., 2023)",
             latex: "\\text{FCI-G}_t = \\sum_{j=1}^{7} \\sum_{k=0}^{L} w_{j,k}\\,\\Delta x_{j,t-k}",
-            note: "Here Δx_{j,t-k} is the change in financial variable j at lag k (in percentage points for rates, percent changes for equity/house/dollar indexes), and w_{j,k} is the FRB/US-derived weight mapping that lag to year-ahead real GDP growth (L = 1 or 3 years)."
+            note: "Aggregates lagged changes across seven financial indicators weighted by their FRB/US dynamic GDP growth multipliers."
           }
+        ],
+        params: [
+          { symbol: "\\text{FCI-G}_t", meaning: "Financial Conditions Impulse on Growth at time t, in percentage points of year-ahead real GDP growth (+1 = 1 pp drag)", sign: "pp of GDP" },
+          { symbol: "j \\in \\{1,\\dots,7\\}", meaning: "Index over the seven financial variables listed in Table 4.1 below", sign: "1 to 7" },
+          { symbol: "k \\in \\{0,\\dots,L\\}", meaning: "Lag index in quarters/months over the lookback horizon L (1-year baseline or 3-year window)", sign: "Lag" },
+          { symbol: "\\Delta x_{j,t-k}", meaning: "Change in financial indicator j at lag k (percentage points for interest rates; percent changes for equity, house prices, and dollar)", sign: "Market move" },
+          { symbol: "w_{j,k}", meaning: "FRB/US model-derived impulse weight mapping a move in indicator j at lag k to year-ahead real GDP growth", sign: "Model weight" }
         ],
         table: {
           caption: "Table 4.1 — The Seven Variables of the Federal Reserve's FCI-G (Ajello et al., 2023)",
@@ -494,7 +534,7 @@ export const SECTIONS = [
       0: {
         summary: "Every equation and model in this explorer traces directly to peer-reviewed journals or official Federal Reserve technical documentation.",
         paragraphs: [
-          "All 12 citations below have been vetted against official Federal Reserve Board, New York Fed, and journal records. An unverified SSRN link from an earlier draft (`abstract_id=3750027`) was removed rather than carried forward unconfirmed."
+          "All 13 citations below have been vetted against official Federal Reserve Board, New York Fed, and journal records. An unverified SSRN link from an earlier draft (`abstract_id=3750027`) was removed rather than carried forward unconfirmed."
         ]
       },
       1: {
