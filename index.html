@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Federal Reserve &amp; Macro-Financial Systems Explorer — Halcyonic Systems</title>
+  <meta name="description" content="Interactive multi-resolution concept explorer for central banking, the real economy, the financial system, New Keynesian control loops, financial frictions, and the Federal Reserve model stack." />
+
+  <!-- Typography: Cormorant Garamond (display), IBM Plex Mono (symbols/code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX for publication-grade LaTeX math -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <!-- Persistent Left Navigation Rail -->
+    <aside class="rail" aria-label="Explorer navigation">
+      <div class="rail-brand">
+        <div class="brand-kicker">HALCYONIC SYSTEMS</div>
+        <h1 class="brand-title">Macro-Financial<br />Systems Explorer</h1>
+        <p class="brand-sub">Federal Reserve architecture, from plain-English subsystem boundaries to formal LaTeX dynamics.</p>
+      </div>
+
+      <div class="rail-block">
+        <label class="field-label" for="search-input">Search concepts &amp; terms</label>
+        <input id="search-input" class="search-input" type="search" placeholder="e.g. Taylor Principle, r*, FCI-G, HANK..." autocomplete="off" />
+        <div id="search-results" class="search-results" hidden></div>
+      </div>
+
+      <div class="rail-block">
+        <div class="field-label">Zoom Depth (Global)</div>
+        <div id="global-zoom" class="zoom-stack" role="radiogroup" aria-label="Global zoom level"></div>
+        <p class="rail-hint">Zooms all sections together. Each section can also zoom independently.</p>
+      </div>
+
+      <nav class="rail-block rail-nav" aria-label="Sections">
+        <div class="field-label">Architecture Map</div>
+        <ol id="toc-list" class="toc-list"></ol>
+      </nav>
+
+      <div class="rail-block rail-footer">
+        <button id="open-glossary-btn" class="btn-secondary" type="button">
+          Open Full Glossary (<span id="glossary-count">0</span>)
+        </button>
+        <div class="rail-meta">
+          <span>Vetted primary sources</span>
+          <span>Zero-build static · GitHub Pages</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Scientific Workspace -->
+    <main class="workspace">
+      <!-- Top Masthead & Interactive Systems Diagram -->
+      <header class="masthead">
+        <div class="masthead-top">
+          <div>
+            <div class="kicker-row">
+              <span class="kicker">REFERENCE INSTRUMENT · CENTRAL BANKING &amp; MACRO-FINANCE</span>
+              <span class="kicker-sep">/</span>
+              <span class="kicker">ORDER: QUESTION → CONCEPT → MATH → APPLICATION</span>
+            </div>
+            <h2 class="page-title">The Closed-Loop Macro-Financial System</h2>
+            <p class="page-lead">
+              Start at the systems level in plain English—how macroeconomists define the
+              <button class="term-inline" data-term="real economy" type="button">real economy</button>
+              and the
+              <button class="term-inline" data-term="financial system" type="button">financial system</button>—then
+              zoom into mechanisms, formal LaTeX equations, live stability labs, and the Federal Reserve's institutional model stack.
+            </p>
+          </div>
+          <div class="zoom-bar-inline" aria-label="Quick depth toggle">
+            <div class="field-label">Active Depth</div>
+            <div id="top-zoom-pills" class="seg-control"></div>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Closed-Loop Architecture Diagram -->
+        <section class="diagram-panel" aria-label="Interactive closed-loop system architecture">
+          <div class="panel-header">
+            <span class="panel-title">FIG. 1 — COUPLED REAL–FINANCIAL CONTROL ARCHITECTURE (CLICK ANY BLOCK TO INSPECT)</span>
+            <span class="panel-legend">
+              <span class="leg-item"><span class="pip pip-real"></span>Slow Real Economy</span>
+              <span class="leg-item"><span class="pip pip-fin"></span>Fast Financial Layer</span>
+              <span class="leg-item"><span class="pip pip-cb"></span>Central Bank Controller</span>
+            </span>
+          </div>
+          <div class="diagram-wrap">
+            <svg id="system-diagram" viewBox="0 0 960 330" role="img" aria-label="Diagram of Central Bank Controller coupled to Real Economy and Financial System">
+              <defs>
+                <marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b4252" />
+                </marker>
+                <marker id="arr-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#3d6593" />
+                </marker>
+                <marker id="arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#3f7f7b" />
+                </marker>
+              </defs>
+
+              <!-- Outer subsystem zones -->
+              <rect x="16" y="16" width="250" height="298" rx="6" class="svg-zone-cb" />
+              <text x="30" y="38" class="svg-zone-label">CENTRAL BANK CONTROLLER</text>
+              <text x="30" y="53" class="svg-zone-sub">FOMC · 6-week policy cycle</text>
+
+              <rect x="302" y="16" width="330" height="170" rx="6" class="svg-zone-real" />
+              <text x="316" y="38" class="svg-zone-label">SLOW REAL ECONOMY (PLANT)</text>
+              <text x="316" y="53" class="svg-zone-sub">Quarters–years · sticky prices &amp; wages</text>
+
+              <rect x="302" y="204" width="330" height="110" rx="6" class="svg-zone-fin" />
+              <text x="316" y="226" class="svg-zone-label">FAST FINANCIAL SYSTEM (COUPLING)</text>
+              <text x="316" y="241" class="svg-zone-sub">Seconds–weeks · leverage &amp; spreads</text>
+
+              <rect x="668" y="16" width="276" height="298" rx="6" class="svg-zone-stack" />
+              <text x="682" y="38" class="svg-zone-label">MEASUREMENT &amp; MODEL STACK</text>
+              <text x="682" y="53" class="svg-zone-sub">Board · NY Fed · Research Frontier</text>
+
+              <!-- Clickable Node: Taylor Rule / Policy -->
+              <g class="svg-node" data-target="control-loop" tabindex="0" role="button" aria-label="Inspect Taylor Rule and Core Control Loop">
+                <rect x="32" y="72" width="218" height="72" rx="4" class="node-box node-cb" />
+                <text x="44" y="96" class="node-title">Taylor Rule &amp; Mandate</text>
+                <text x="44" y="114" class="node-meta">Sets nominal rate iₜ from (πₜ, yₜ)</text>
+                <text x="44" y="131" class="node-tag">§02 Core Control Loop</text>
+              </g>
+
+              <!-- Clickable Node: Fisher Gearbox -->
+              <g class="svg-node" data-target="control-loop" tabindex="0" role="button" aria-label="Inspect Fisher Equation">
+                <rect x="32" y="164" width="218" height="62" rx="4" class="node-box node-cb" />
+                <text x="44" y="187" class="node-title">Fisher Gearbox</text>
+                <text x="44" y="205" class="node-meta">rₜ ≈ iₜ − Eₜ[πₜ₊₁] (real cost)</text>
+              </g>
+
+              <!-- Clickable Node: Foundations / Boundaries -->
+              <g class="svg-node" data-target="foundations" tabindex="0" role="button" aria-label="Inspect Economy vs Financial System definitions">
+                <rect x="32" y="244" width="218" height="54" rx="4" class="node-box node-neutral" />
+                <text x="44" y="266" class="node-title">Subsystem Definitions</text>
+                <text x="44" y="284" class="node-meta">Real vs. Financial · Lucas Critique</text>
+              </g>
+
+              <!-- Clickable Node: IS Curve -->
+              <g class="svg-node" data-target="control-loop" tabindex="0" role="button" aria-label="Inspect Dynamic IS Curve">
+                <rect x="318" y="72" width="144" height="96" rx="4" class="node-box node-real" />
+                <text x="330" y="96" class="node-title">Dynamic IS</text>
+                <text x="330" y="114" class="node-meta">Aggregate Demand</text>
+                <text x="330" y="132" class="node-meta">yₜ ← (rₜ − r*ₜ), εᵈ</text>
+                <text x="330" y="152" class="node-tag">Spending &amp; output gap</text>
+              </g>
+
+              <!-- Clickable Node: Phillips Curve -->
+              <g class="svg-node" data-target="control-loop" tabindex="0" role="button" aria-label="Inspect New Keynesian Phillips Curve">
+                <rect x="476" y="72" width="140" height="96" rx="4" class="node-box node-real" />
+                <text x="488" y="96" class="node-title">NK Phillips</text>
+                <text x="488" y="114" class="node-meta">Sticky Prices</text>
+                <text x="488" y="132" class="node-meta">πₜ ← Eₜ[πₜ₊₁], κyₜ</text>
+                <text x="488" y="152" class="node-tag">Inflation &amp; supply εˢ</text>
+              </g>
+
+              <!-- Clickable Node: Financial Frictions -->
+              <g class="svg-node" data-target="financial-coupling" tabindex="0" role="button" aria-label="Inspect Financial Accelerator, Bank Leverage, and SDF">
+                <rect x="318" y="252" width="298" height="48" rx="4" class="node-box node-fin" />
+                <text x="330" y="272" class="node-title">BGG Accelerator · GK Leverage · SDF Pricing</text>
+                <text x="330" y="289" class="node-meta">Spreads s(N/QK), bank limit Q·S ≤ φN, asset prices Qₜ</text>
+              </g>
+
+              <!-- Clickable Node: FCI-G -->
+              <g class="svg-node" data-target="fci-g" tabindex="0" role="button" aria-label="Inspect FCI-G Index">
+                <rect x="684" y="72" width="244" height="68" rx="4" class="node-box node-fin" />
+                <text x="696" y="95" class="node-title">FCI-G Financial Impulse</text>
+                <text x="696" y="113" class="node-meta">7 FRB/US-weighted market series</text>
+                <text x="696" y="130" class="node-tag">+1.0 = −1 pp year-ahead GDP</text>
+              </g>
+
+              <!-- Clickable Node: Institutional Model Stack -->
+              <g class="svg-node" data-target="model-stack" tabindex="0" role="button" aria-label="Inspect Federal Reserve Model Stack">
+                <rect x="684" y="156" width="244" height="76" rx="4" class="node-box node-neutral" />
+                <text x="696" y="179" class="node-title">Fed Suite of Models</text>
+                <text x="696" y="197" class="node-meta">Board: FRB/US, EDO, SIGMA</text>
+                <text x="696" y="214" class="node-meta">NY Fed: DSGE, HLW · Frontier: HANK</text>
+              </g>
+
+              <!-- Clickable Node: Bibliography & Prompts -->
+              <g class="svg-node" data-target="bibliography" tabindex="0" role="button" aria-label="Inspect Vetted Bibliography and Prompts">
+                <rect x="684" y="248" width="244" height="50" rx="4" class="node-box node-neutral" />
+                <text x="696" y="270" class="node-title">Primary Sources &amp; Prompts</text>
+                <text x="696" y="287" class="node-meta">13 vetted citations · 4 inquiry levels</text>
+              </g>
+
+              <!-- Connecting Arrows -->
+              <!-- Taylor -> Fisher -->
+              <line x1="141" y1="144" x2="141" y2="161" class="svg-edge edge-accent" marker-end="url(#arr-accent)" />
+              <!-- Fisher -> IS -->
+              <path d="M 250 195 L 284 195 L 284 120 L 315 120" class="svg-edge edge-accent" marker-end="url(#arr-accent)" />
+              <!-- IS -> Phillips -->
+              <line x1="462" y1="120" x2="473" y2="120" class="svg-edge edge-ink" marker-end="url(#arr-ink)" />
+              <!-- Phillips -> Taylor (feedback arc over top) -->
+              <path d="M 546 72 L 546 60 L 141 60 L 141 69" class="svg-edge edge-ink" marker-end="url(#arr-ink)" />
+              <!-- Real <-> Financial coupling -->
+              <line x1="390" y1="168" x2="390" y2="249" class="svg-edge edge-teal" marker-end="url(#arr-teal)" />
+              <line x1="414" y1="252" x2="414" y2="171" class="svg-edge edge-teal" marker-end="url(#arr-teal)" />
+              <!-- Financial -> FCI-G -->
+              <path d="M 616 276 L 650 276 L 650 106 L 681 106" class="svg-edge edge-teal" marker-end="url(#arr-teal)" />
+              <!-- Real -> Model Stack -->
+              <path d="M 616 120 L 658 120 L 658 194 L 681 194" class="svg-edge edge-ink" marker-end="url(#arr-ink)" />
+            </svg>
+          </div>
+        </section>
+      </header>
+
+      <!-- Rendered Concept Sections -->
+      <div id="sections-root" class="sections-root"></div>
+
+      <footer class="site-footer">
+        <div>
+          <strong>Halcyonic Systems</strong> · Public Reference Explorer · Built for GitHub Pages
+        </div>
+        <div>
+          Equations typeset with KaTeX · All citations vetted against Federal Reserve &amp; journal records.
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Flat Glossary Drawer (No Shadows, Hairline Framed) -->
+  <aside id="glossary-drawer" class="drawer" aria-label="Term definition drawer" hidden>
+    <div class="drawer-header">
+      <div>
+        <div class="field-label" id="drawer-kicker">GLOSSARY</div>
+        <h3 class="drawer-title" id="drawer-title">Key Terms</h3>
+      </div>
+      <button id="close-drawer-btn" class="btn-icon" type="button" aria-label="Close glossary">&times;</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
