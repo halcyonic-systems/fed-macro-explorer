@@ -43,9 +43,18 @@ function escapeHtml(str) {
     .replaceAll('"', "&quot;");
 }
 
-// Convert {{glossary key}} and **bold** inside prose paragraphs
+// Convert $inline LaTeX$, {{glossary key}}, and **bold** inside prose, notes, legends, and tables
 function formatProse(text) {
-  let html = escapeHtml(text);
+  // 1. Extract $...$ math spans before HTML-escaping so LaTeX operators (<, >, &) stay intact
+  const mathTokens = [];
+  let tokenized = String(text).replace(/\$([^$]+)\$/g, (_, tex) => {
+    const idx = mathTokens.length;
+    mathTokens.push(renderTex(tex.trim(), false));
+    return `@@MATH_${idx}@@`;
+  });
+
+  // 2. Escape HTML and format **bold** and {{glossary term}}
+  let html = escapeHtml(tokenized);
   html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   html = html.replace(/\{\{([^}]+)\}\}/g, (_, rawKey) => {
     const key = rawKey.trim().toLowerCase();
@@ -53,6 +62,9 @@ function formatProse(text) {
     if (!entry) return rawKey;
     return `<button class="term-inline" type="button" data-term="${escapeHtml(key)}">${escapeHtml(rawKey)}</button>`;
   });
+
+  // 3. Restore rendered KaTeX spans
+  html = html.replace(/@@MATH_(\d+)@@/g, (_, idx) => mathTokens[Number(idx)]);
   return html;
 }
 
@@ -111,7 +123,7 @@ function renderTable(table) {
           ${table.rows
             .map(
               (row) =>
-                `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`
+                `<tr>${row.map((cell) => `<td>${formatProse(cell)}</td>`).join("")}</tr>`
             )
             .join("")}
         </tbody>
@@ -138,8 +150,8 @@ function renderParamTable(params) {
               (p) => `
                 <tr>
                   <td class="sym-cell">${renderTex(p.symbol, false)}</td>
-                  <td>${escapeHtml(p.meaning)}</td>
-                  <td class="sym-cell">${escapeHtml(p.sign)}</td>
+                  <td>${formatProse(p.meaning)}</td>
+                  <td class="sym-cell">${formatProse(p.sign)}</td>
                 </tr>
               `
             )
@@ -207,7 +219,7 @@ function renderLayer(sectionId, levelIdx, data) {
               <div class="eq-box">
                 <div class="eq-label">${escapeHtml(eq.label)}</div>
                 <div class="eq-render">${renderTex(eq.latex, true)}</div>
-                <div class="eq-note">${escapeHtml(eq.note)}</div>
+                <div class="eq-note">${formatProse(eq.note)}</div>
               </div>
             `
           )
@@ -243,7 +255,7 @@ function renderLayer(sectionId, levelIdx, data) {
                   <span class="prompt-level">${escapeHtml(pr.level)}</span>
                   <button class="btn-copy" type="button" data-copy-prompt="${idx}">Copy prompt</button>
                 </div>
-                <p>${escapeHtml(pr.text)}</p>
+                <p>${formatProse(pr.text)}</p>
               </div>
             `
           )
@@ -359,10 +371,10 @@ function computeNkIrf() {
   return { effPhiPi, bm, determinate, series };
 }
 
-function buildLineChartSvg(seriesMap, colors, labels, xLabel, yUnit) {
+function buildLineChartSvg(seriesMap, colors, labels, xTicksCustom, yUnit) {
   const W = 560;
   const H = 220;
-  const pad = { top: 20, right: 16, bottom: 28, left: 44 };
+  const pad = { top: 20, right: 16, bottom: 28, left: 54 };
   const innerW = W - pad.left - pad.right;
   const innerH = H - pad.top - pad.bottom;
 
@@ -403,18 +415,18 @@ function buildLineChartSvg(seriesMap, colors, labels, xLabel, yUnit) {
     .map(
       (v) => `
         <text x="${pad.left - 6}" y="${(yPos(v) + 3).toFixed(1)}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b7280">
-          ${v.toFixed(1)}${yUnit}
+          ${yUnit === " bps" ? Math.round(v) : v.toFixed(1)}${yUnit}
         </text>
       `
     )
     .join("");
 
-  const xTicks = [0, 3, 6, 9, n - 1]
-    .filter((i) => i < n)
+  const xTicks = xTicksCustom
+    .filter((t) => t.idx < n)
     .map(
-      (i) => `
-        <text x="${xPos(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b7280">
-          ${xLabel}${i}
+      (t) => `
+        <text x="${xPos(t.idx).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#6b7280">
+          ${t.label}
         </text>
       `
     )
@@ -442,7 +454,7 @@ function mountNkLab() {
 
   const phiMin = form === "t93" ? -0.5 : 0.5;
   const phiMax = form === "t93" ? 1.5 : 2.5;
-  const phiLabel = form === "t93" ? "φ_π (Taylor 1993)" : "φ_π (NK Form)";
+  const phiLabel = form === "t93" ? "φ<sub>π</sub> (Taylor 1993)" : "φ<sub>π</sub> (NK Form)";
 
   mount.innerHTML = `
     <div class="lab-panel">
@@ -457,8 +469,8 @@ function mountNkLab() {
           <div class="control-row">
             <label class="field-label" for="nk-form">Taylor Rule Parameterization</label>
             <select id="nk-form" class="lab-select">
-              <option value="nk" ${form === "nk" ? "selected" : ""}>New Keynesian (∂i/∂π = φ_π)</option>
-              <option value="t93" ${form === "t93" ? "selected" : ""}>Taylor 1993 (∂i/∂π = 1 + φ_π)</option>
+              <option value="nk" ${form === "nk" ? "selected" : ""}>New Keynesian (∂i/∂π = φπ)</option>
+              <option value="t93" ${form === "t93" ? "selected" : ""}>Taylor 1993 (∂i/∂π = 1 + φπ)</option>
             </select>
           </div>
           <div class="control-row">
@@ -473,7 +485,7 @@ function mountNkLab() {
             <input id="nk-phipi" type="range" min="${phiMin}" max="${phiMax}" step="0.05" value="${phiPi}" />
           </div>
           <div class="control-row">
-            <div class="control-top"><span>Output weight φ_y</span><span class="control-val">${phiY.toFixed(2)}</span></div>
+            <div class="control-top"><span>Output weight φ<sub>y</sub></span><span class="control-val">${phiY.toFixed(2)}</span></div>
             <input id="nk-phiy" type="range" min="0" max="1.5" step="0.05" value="${phiY}" />
           </div>
           <div class="control-row">
@@ -488,7 +500,7 @@ function mountNkLab() {
         <div class="lab-viz">
           <div class="lab-readout">
             <strong>Effective inflation response ∂i/∂π:</strong> ${res.effPhiPi.toFixed(2)} ·
-            <strong>Bullard–Mitra index κ(∂i/∂π − 1) + (1−β)φ_y:</strong> ${res.bm.toFixed(4)}
+            <strong>Bullard–Mitra index κ(∂i/∂π − 1) + (1−β)φ<sub>y</sub>:</strong> ${res.bm.toFixed(4)}
             ${
               res.determinate
                 ? `<br />Impact at Q0: Output gap y₀ = ${res.series.y[0].toFixed(2)}%, Inflation π₀ = ${res.series.pi[0].toFixed(2)}%, Nominal i₀ = ${res.series.i[0].toFixed(2)}%, Real r₀ = ${res.series.r[0].toFixed(2)}%.`
@@ -499,7 +511,7 @@ function mountNkLab() {
             res.series,
             { y: "#111827", pi: "#b91c1c", i: "#1d4ed8", r: "#0f766e" },
             { y: "Output yₜ", pi: "Inflation πₜ", i: "Nominal iₜ", r: "Real rₜ" },
-            "Q",
+            [{ idx: 0, label: "Q0" }, { idx: 3, label: "Q3" }, { idx: 6, label: "Q6" }, { idx: 9, label: "Q9" }, { idx: 11, label: "Q11" }],
             "%"
           )}
         </div>
@@ -598,15 +610,16 @@ function mountBggLab() {
         </div>
         <div class="lab-viz">
           <div class="lab-readout">
+            <strong>Curve specification:</strong> External finance premium = ${renderTex("10{,}000\\,[(Q K / N)^\\nu - 1]", false)} bps (initial assets normalized to ${renderTex("Q_0 K = 100", false)}).<br />
             <strong>Pre-shock:</strong> Net worth = ${N0.toFixed(1)}, Leverage = ${lev0.toFixed(2)}×, Spread = ${s0.toFixed(0)} bps.<br />
-            <strong>Post-shock (${assetShock}% asset drop):</strong> Net worth = ${insolvent ? "0.0 (wiped out)" : N1.toFixed(1)}, Leverage = ${insolvent ? "∞" : lev1.toFixed(2) + "×"}, External finance premium = ${insolvent ? "Credit freeze" : s1.toFixed(0) + " bps"}.
+            <strong>Post-shock (${assetShock}% asset drop):</strong> Net worth = ${insolvent ? "0.0 (wiped out)" : N1.toFixed(1)}, Leverage = ${insolvent ? "∞" : lev1.toFixed(2) + "×"}, Spread = ${insolvent ? "Credit freeze" : s1.toFixed(0) + " bps"}.
           </div>
           ${buildLineChartSvg(
             { spread: spreads },
             { spread: "#0f766e" },
-            { spread: "External Finance Premium (bps) across 0% to −35% asset shocks" },
-            "S",
-            ""
+            { spread: "External Finance Premium (bps) vs. Asset Price Shock (ΔQ/Q)" },
+            [{ idx: 0, label: "0%" }, { idx: 2, label: "−10%" }, { idx: 4, label: "−20%" }, { idx: 6, label: "−30%" }, { idx: 7, label: "−35%" }],
+            " bps"
           )}
         </div>
       </div>
@@ -656,8 +669,8 @@ function openGlossary(highlightKey = null) {
             <span class="gloss-cat">${escapeHtml(g.category)}</span>
           </div>
           <div class="gloss-sym">${renderTex(g.symbol, false)}</div>
-          ${g.symbolLegend ? `<div class="gloss-legend">${escapeHtml(g.symbolLegend)}</div>` : ""}
-          <p class="gloss-plain">${escapeHtml(g.plain)}</p>
+          ${g.symbolLegend ? `<div class="gloss-legend">${formatProse(g.symbolLegend)}</div>` : ""}
+          <p class="gloss-plain">${formatProse(g.plain)}</p>
         </div>
       `
     )
